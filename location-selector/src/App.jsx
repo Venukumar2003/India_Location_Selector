@@ -137,26 +137,50 @@ function App() {
     setPostOffices([]);
   }
 
+
+
+
   return (
     <div className='container'>
       <h1> India Location Selector</h1>
-      <div >   <StateSelector className="state" states={states}
+      <div >   <StateSelector states={states}
         selectedState={selectedState}
         setSelectedState={setSelectedState} /> </div>
 
       {/* {selectedState && <CitySelector cities={cities} />} */}
 
-      <div>{selectedState && <CitySelector className="city" cities={cities}
+      <div>{selectedState && <CitySelector cities={cities}
         selectedCity={selectedCity}
         setSelectedCity={setSelectedCity} />}</div>
 
-      <div  > {selectedCity && <BlockSelector className="block" blocks={blocks}
+      <div  > {selectedCity && <BlockSelector blocks={blocks}
         selectedBlock={selectedBlock}
         setSelectedBlock={setSelectedBlock} />} </div>
 
-      <div >{selectedBlock && <PincodeSelector className="pincode" pincodes={pincodes} />}  </div>
+      <div >{selectedBlock && <PincodeSelector pincodes={pincodes} />}  </div>
 
       <button onClick={handleReset}> Reset </button>
+
+
+      <div>
+        {selectedState && (
+          <div className='summary'>
+          <h2> Selected Details</h2>
+          <p>
+            <strong> State : </strong> {selectedState}
+          </p>
+          <p>
+            <strong> City : </strong> {selectedCity}
+          </p>
+          <p>
+            <strong> Block : </strong> {selectedBlock}
+          </p>
+          <p>
+            <strong> Pincode : </strong>{pincodes.join(", ")}
+          </p>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

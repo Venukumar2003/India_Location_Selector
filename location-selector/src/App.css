@@ -32,7 +32,7 @@ label {
   font-size: 16px;
   font-weight: 650;
   margin-bottom: 8px;
-  color: #374151;
+  color:black;
 }
 
 select {
@@ -71,7 +71,7 @@ button:hover {
 h3 {
   margin-top: 25px;
   margin-bottom: 15px;
-  color: #2563eb;
+  color:black;
 }
 
 ul {
@@ -79,8 +79,8 @@ ul {
 }
 
 li {
-  background: #eff6ff;
-  border-left: 5px solid #2563eb;
+  /* background: #eff6ff; */
+  /* border-left: 5px solid #2563eb; */
   margin-bottom: 10px;
   padding: 10px;
   border-radius: 6px;
@@ -94,6 +94,8 @@ li {
 
 @media(max-width:500px){
 
+
+  
 .container{
     width:95%;
     padding:20px;
@@ -103,4 +105,22 @@ h1{
     font-size:28px;
 }
 
+}
+
+.summary{
+    margin-top:30px;
+    padding:20px;
+    background:#d7e0ee;
+    /* border-left:5px solid #2563eb; */
+    border-radius:8px;
+}
+
+.summary h2{
+    color:black;
+    margin-bottom:15px;
+}
+
+.summary p{
+    margin:8px 0;
+    font-size:16px;
 }
