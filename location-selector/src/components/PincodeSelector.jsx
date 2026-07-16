@@ -1,13 +1,23 @@
-const PincodeList = () => {
+
+
+
+import React from "react";
+const PincodeSelector = ({pincodes}) => {
   return (
     <div>
       <h3>Pincodes</h3>
 
       <ul>
-        <li>515001</li>
+        {
+          pincodes.map((pincode,index)=>(
+            <li key={index}>
+              {pincode}
+            </li>
+          ))
+        }
       </ul>
     </div>
   );
 };
 
-export default PincodeList;
+export default PincodeSelector;

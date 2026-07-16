@@ -5,7 +5,7 @@ const CitySelector = ({ cities,
     selectedCity,
     setSelectedCity }) => {
     return (
-        <div>
+        <div >
             <label>Select City</label>
             <br />
 

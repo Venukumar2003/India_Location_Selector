@@ -4,7 +4,7 @@ const BlockSelector = ({ blocks,
     selectedBlock,
     setSelectedBlock }) => {
     return (
-        <div>
+        <div >
             <label>Select Block</label>
             <br />
 

@@ -2,8 +2,9 @@ import React from "react";
 
 const StateSelector = ({states,selectedState,setSelectedState}) => {
   return (
-    <div>
-      <label>Select State : </label>
+    <div >
+
+      <label>Select State  </label>
       <br />
 
       <select value={selectedState}

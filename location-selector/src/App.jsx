@@ -4,14 +4,15 @@ import axios from 'axios'
 import StateSelector from './components/StateSelector'
 import CitySelector from './components/CitySelector'
 import BlockSelector from './components/BlockSelector'
-import PincodeList from './components/PincodeSelector'
+import PincodeSelector from './components/PincodeSelector'
 
 import API, { POST_API } from './api/api'
 
 function App() {
   const [states, setStates] = useState([]);
   const [cities, setCities] = useState([]);
-  const [blocks,setBlocks] = useState([]);
+  const [blocks, setBlocks] = useState([]);
+  const [pincodes, setPincodes] = useState([]);
 
   const [selectedState, setSelectedState] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
@@ -62,10 +63,10 @@ function App() {
 
   }, [selectedState])
 
-  useEffect(()=>{
-    if(selectedCity){
-      const fetchPostOffice=async()=>{
-        try{
+  useEffect(() => {
+    if (selectedCity) {
+      const fetchPostOffice = async () => {
+        try {
           const response = await POST_API.get(
             `/postoffice/${selectedCity}`
           );
@@ -77,7 +78,7 @@ function App() {
 
           const uniqueBlocks = [
             ...new Set(
-              offices.map((office)=>office.Division)
+              offices.map((office) => office.Name)
             ),
           ];
           console.log("Unique Blocks:", uniqueBlocks);
@@ -85,33 +86,78 @@ function App() {
           setBlocks(uniqueBlocks);
 
 
-        }catch(error){
-          console.log("Error in fetch Post Offices",error);
+        } catch (error) {
+          console.log("Error in fetch Post Offices", error);
         }
       }
       fetchPostOffice();
     }
-  },[selectedCity])
+  }, [selectedCity])
+
+
+  useEffect(() => {
+    if (selectedBlock) {
+      const filteredPincodes = [
+        ...new Set(
+          postOffices.filter((office) => office.Name === selectedBlock)
+            .map((office) => office.Pincode)
+        )
+      ];
+      setPincodes(filteredPincodes);
+    }
+  }, [selectedBlock, postOffices])
+
+  //whenever state changes we need to reset all the things
+  useEffect(() => {
+    setSelectedCity("");
+    setSelectedBlock("");;
+
+
+    setCities([]);
+    setBlocks([]);
+    setPincodes([]);
+    setPostOffices([]);
+  }, [selectedState])
+
+  useEffect(() => {
+    setSelectedBlock("");
+    setPincodes([]);
+  }, [selectedCity]);
+
+
+  const handleReset = () => {
+    setSelectedState("");
+    setSelectedCity("");
+    setSelectedBlock("");
+
+    setStates(states);
+    setCities([]);
+    setBlocks([]);
+    setPincodes([]);
+    setPostOffices([]);
+  }
 
   return (
-    <>
+    <div className='container'>
       <h1> India Location Selector</h1>
-      <StateSelector states={states}
+      <div >   <StateSelector className="state" states={states}
         selectedState={selectedState}
-        setSelectedState={setSelectedState} />
+        setSelectedState={setSelectedState} /> </div>
 
       {/* {selectedState && <CitySelector cities={cities} />} */}
-      <CitySelector cities={cities} 
-      selectedCity={selectedCity}
-       setSelectedCity = {setSelectedCity} />
 
+      <div>{selectedState && <CitySelector className="city" cities={cities}
+        selectedCity={selectedCity}
+        setSelectedCity={setSelectedCity} />}</div>
 
-      <BlockSelector blocks={blocks}
-      selectedBlock = {selectedBlock}
-      setSelectedBlock = {setSelectedBlock} />
+      <div  > {selectedCity && <BlockSelector className="block" blocks={blocks}
+        selectedBlock={selectedBlock}
+        setSelectedBlock={setSelectedBlock} />} </div>
 
-      <PincodeList />
-    </>
+      <div >{selectedBlock && <PincodeSelector className="pincode" pincodes={pincodes} />}  </div>
+
+      <button onClick={handleReset}> Reset </button>
+    </div>
   )
 }
 
