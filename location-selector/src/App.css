@@ -21,13 +21,13 @@ body {
   box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
 
-h1 {
+.container h1{
   text-align: center;
   color: #1e40af;
   margin-bottom: 30px;
 }
 
-label {
+.stateLabel {
   display: block;
   font-size: 16px;
   font-weight: 650;
@@ -35,7 +35,7 @@ label {
   color:black;
 }
 
-select {
+.selectStateDrp {
   width: 100%;
   padding: 12px;
   border: 1px solid #cbd5e1;
@@ -46,12 +46,12 @@ select {
   cursor: pointer;
 }
 
-select:focus {
+.selectStateDrp:focus {
   border-color: #2563eb;
   box-shadow: 0 0 6px rgba(37,99,235,.3);
 }
 
-button {
+.reset-btn {
   width: 100%;
   margin-top: 25px;
   padding: 12px;
@@ -64,21 +64,21 @@ button {
   transition: .3s;
 }
 
-button:hover {
+.reset-btn:hover {
   background: #1d4ed8;
 }
 
-h3 {
+.pincode-heading {
   margin-top: 25px;
   margin-bottom: 15px;
   color:black;
 }
 
-ul {
+.pincodes {
   list-style: none;
 }
 
-li {
+.pincodes li {
   /* background: #eff6ff; */
   /* border-left: 5px solid #2563eb; */
   margin-bottom: 10px;
@@ -94,14 +94,12 @@ li {
 
 @media(max-width:500px){
 
-
-  
 .container{
     width:95%;
     padding:20px;
 }
 
-h1{
+.container h1{
     font-size:28px;
 }
 

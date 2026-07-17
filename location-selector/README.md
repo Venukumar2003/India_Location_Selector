@@ -22,6 +22,7 @@ A React.js application that allows users to select an Indian States, City, Block
 - Vite
 - JavaScript (ES6+)
 - Axios
+- React-router-dom
 - CSS3
 
 ---
@@ -128,18 +129,3 @@ https://api.postalpincode.in
 
 ---
 
-##  Author
-
-Venukumar M
-
-GitHub:
-https://github.com/Venukumar2003
-
-LinkedIn:
-www.linkedin.com/in/muddangula-venukumar-25302339a
-
----
-
-##  License
-
-This project is developed for learning and educational purposes.

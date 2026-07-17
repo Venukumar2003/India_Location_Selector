@@ -5,10 +5,10 @@ const BlockSelector = ({ blocks,
     setSelectedBlock }) => {
     return (
         <div >
-            <label>Select Block</label>
+            <label className="stateLabel">Select Block</label>
             <br />
 
-            <select value={selectedBlock}
+            <select className="selectStateDrp" value={selectedBlock}
                 onChange={(e) => setSelectedBlock(e.target.value)}>
 
                 <option value="">

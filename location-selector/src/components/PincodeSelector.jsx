@@ -1,15 +1,13 @@
-
-
-
 import React from "react";
-const PincodeSelector = ({pincodes}) => {
+
+const PincodeSelector = ({ pincodes }) => {
   return (
     <div>
-      <h3>Pincodes</h3>
+      <h3 className="pincode-heading">Pincodes</h3>
 
-      <ul>
+      <ul className="pincodes">
         {
-          pincodes.map((pincode,index)=>(
+          pincodes.map((pincode, index) => (
             <li key={index}>
               {pincode}
             </li>

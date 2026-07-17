@@ -6,16 +6,16 @@ const CitySelector = ({ cities,
     setSelectedCity }) => {
     return (
         <div >
-            <label>Select City</label>
+            <label className="stateLabel">Select City</label>
             <br />
 
-            <select value={selectedCity}
+            <select className="selectStateDrp" value={selectedCity}
                 onChange={(e) => setSelectedCity(e.target.value)}>
                 <option value="">
                     Select City
                 </option>
 
-                {cities.map((city, index) => (
+                {cities.length && cities.map((city, index) => (
                     <option key={index} value={city}>
                         {city}
                     </option>

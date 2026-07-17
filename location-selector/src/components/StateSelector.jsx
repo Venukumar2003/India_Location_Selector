@@ -2,19 +2,19 @@ import React from "react";
 
 const StateSelector = ({states,selectedState,setSelectedState}) => {
   return (
-    <div >
+    <>
 
-      <label>Select State  </label>
+      <label className="stateLabel">Select State  </label>
       <br />
 
-      <select value={selectedState}
+      <select className = "selectStateDrp" value={selectedState}
       onChange={(e)=>setSelectedState(e.target.value)}>
 
         <option value="">
            Select State
         </option>
 
-         {states.map((state,index)=>(
+         {states.length && states.map((state,index)=>(
                 <option key={index}
                         value={state.name}> 
                         
@@ -25,7 +25,7 @@ const StateSelector = ({states,selectedState,setSelectedState}) => {
 
       </select>
 
-    </div>
+    </>
   );
 };
 
